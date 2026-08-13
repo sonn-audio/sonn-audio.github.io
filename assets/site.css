@@ -1280,7 +1280,9 @@ section[data-num]::before {
 
 .stack-back {
   position: absolute;
-  top: -44px;
+  /* Far enough up that the whole first band clears the front card. At -44px the front card's edge
+     cut straight through the bit-perfect chip — the one thing the peek exists to show. */
+  top: -72px;
   right: -14px;
   left: 12%;
   z-index: 0;
