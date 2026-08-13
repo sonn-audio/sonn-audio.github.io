@@ -802,10 +802,6 @@
       "beoremote one"
     ],
     [
-      "Volume stays on the device itself, so it keeps working even when the server is briefly unreachable. The remote pairs over Bluetooth with a small helper that forwards its keypresses; once it runs, you only pick which remote belongs to which zone.",
-      "Die Lautstärke bleibt auf dem Gerät selbst und funktioniert damit auch, wenn der Server kurz nicht erreichbar ist. Die Fernbedienung koppelt sich per Bluetooth mit einem kleinen Helfer, der ihre Tastendrücke weiterreicht; läuft er einmal, wählst du nur noch, welche Remote zu welcher Zone gehört."
-    ],
-    [
       "A Bang &amp; Olufsen Beoremote One, close up: the display lists the sources",
       "Eine Bang &amp; Olufsen Beoremote One, nah: Das Display listet die Quellen"
     ],
@@ -1024,6 +1020,18 @@
     [
       "Loxone-native when paired: bell, alarm, fire and TTS behave like the original",
       "Loxone-nativ, wenn gekoppelt: Bell, Alarm, Fire und TTS verhalten sich wie beim Original"
+    ],
+    [
+      "A Raspberry Pi becomes a room",
+      "Ein Raspberry Pi wird ein Raum"
+    ],
+    [
+      "Volume stays on the device itself, so it keeps working even when the server is briefly\n                unreachable. The remote pairs over Bluetooth with a <a href=\"/docs/sonn-client/\">Sonn\n                Client</a> in the room — a Raspberry&nbsp;Pi, one command — which serves the menu and\n                forwards the keys; once it runs, you only pick which remote belongs to which zone. A\n                Beoremote Essence works there too.",
+      "Die Lautstärke bleibt auf dem Gerät selbst und funktioniert damit auch, wenn der Server kurz nicht erreichbar ist. Die Fernbedienung koppelt sich per Bluetooth mit einem <a href=\"/docs/sonn-client/\">Sonn Client</a> im Raum — ein Raspberry&nbsp;Pi, ein Befehl — der das Menü bereitstellt und die Tasten weiterreicht; läuft er einmal, wählst du nur noch, welche Remote zu welcher Zone gehört. Eine Beoremote Essence funktioniert dort ebenso."
+    ],
+    [
+      "<a href=\"/docs/sonn-client/\">Sonn Client</a> is one command on a Pi: it registers\n                itself, reports its sound cards, and waits here to be given a room. The same box can\n                also carry the turntable in as a line-in, take a phone over Bluetooth, or serve a\n                Bang &amp; Olufsen remote — each switched on separately, and none of it configured on\n                the device.",
+      "<a href=\"/docs/sonn-client/\">Sonn Client</a> ist ein Befehl auf einem Pi: Er meldet sich an, nennt seine Soundkarten und wartet hier darauf, einen Raum zu bekommen. Dieselbe Box bringt auch den Plattenspieler als Line-in herein, nimmt ein Telefon per Bluetooth an oder bedient eine Bang &amp; Olufsen Fernbedienung — jedes einzeln zuschaltbar, und nichts davon wird auf dem Gerät konfiguriert."
     ]
   ]
 }

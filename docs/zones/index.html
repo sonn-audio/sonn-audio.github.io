@@ -55,6 +55,7 @@
         <ul>
           <li><a href="/docs/content/">Content</a></li>
           <li><a class="on" aria-current="page" href="/docs/zones/">Zones & outputs</a></li>
+          <li><a href="/docs/sonn-client/">Sonn Client</a></li>
           <li><a href="/docs/loxone/">Loxone</a></li>
           <li><a href="/docs/access/">Access</a></li>
         </ul>
@@ -141,6 +142,13 @@
   DAC is therefore the perfect audio path: the file's own samples travel over the network and arrive
   at the endpoint untouched. sonn's part of the chain ends there, bit-perfect — the DAC, the
   amplifier and the room are yours.
+</p>
+
+<p>
+  The shortest way to such an endpoint is <a href="/docs/sonn-client/">Sonn Client</a>: one command on
+  a Raspberry Pi, and the box appears here as a speaker waiting for a room. The same device can also
+  be the room's turntable input, its Bluetooth receiver, or the thing a Bang &amp; Olufsen remote
+  talks to — each of those switched on separately.
 </p>
 
 <p>
@@ -257,9 +265,10 @@
 
 <p>
   Volume stays on the device itself, so it keeps working even if the server is briefly unreachable.
-  Like line-in, this needs a separate helper — the remote pairs with it over Bluetooth, and it forwards
-  the keypresses to this server. It registers itself the same way, so once it is running you only pick
-  which remote belongs to which zone in the Admin UI.
+  The remote pairs with a <a href="/docs/sonn-client/">Sonn Client</a> in the room — a Raspberry Pi
+  running one command — which serves the menu and forwards the keys here. It registers itself, so once
+  it is running you only pick which remote belongs to which zone in the Admin UI. A
+  <strong>Beoremote Essence</strong> works there too, with its five fixed buttons.
 </p>
 
           <footer class="docs-foot">

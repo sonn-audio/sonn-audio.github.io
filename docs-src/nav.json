@@ -30,6 +30,10 @@
           "title": "Zones & outputs"
         },
         {
+          "slug": "sonn-client",
+          "title": "Sonn Client"
+        },
+        {
           "slug": "loxone",
           "title": "Loxone"
         },
