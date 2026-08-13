@@ -766,8 +766,8 @@
       ">Line-in<"
     ],
     [
-      "The turntable or CD player, through any zone — captured by the line-in bridge, or by the Sendspin source role: on a dedicated endpoint, or riding along with a player.",
-      "Plattenspieler oder CD-Player, durch jede Zone — eingefangen von der Line-in-Bridge oder von der Sendspin-Source-Rolle: auf einem eigenen Endpoint, oder huckepack bei einem Player."
+      "The turntable or CD player, through any zone — carried in by the Sendspin source role\n                on a <a href=\"/docs/sonn-client/\">Sonn Client</a> next to the equipment, or pushed to\n                a line-in's own WebSocket or TCP address.",
+      "Der Plattenspieler oder CD-Player, durch jede Zone — hereingetragen von der Sendspin-Source-Rolle auf einem <a href=\"/docs/sonn-client/\">Sonn Client</a> neben dem Gerät, oder an die eigene WebSocket- oder TCP-Adresse eines Line-ins geschickt."
     ],
     [
       "Optional Shazam track recognition",

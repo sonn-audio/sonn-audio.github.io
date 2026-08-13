@@ -1,4 +1,4 @@
-<!-- description: Content sources in sonn: the local library, streaming services, radio, line-in with the bridge or Sendspin source role, and the alert engine. -->
+<!-- description: Content sources in sonn: the local library, streaming services, radio, line-in over manual ingest or the Sendspin source role, and the alert engine. -->
 <p class="eyebrow">using it</p>
 <h1>Content</h1>
 
@@ -56,24 +56,24 @@
 
 <ul>
   <li>
-    <strong>The line-in bridge</strong> — a small Linux helper that captures the audio and sends it to
-    the server. It runs on the machine the source is plugged into — typically a Raspberry Pi next to
-    the equipment — and is distributed as a prebuilt binary for x86-64 and ARM. It finds the server and
-    registers itself, so there is nothing to configure by hand; once registered, its inputs appear
-    under Content.
+    <strong>The Sendspin source role</strong> — a part of the Sendspin spec that sonn contributed: an
+    endpoint can carry audio <em>into</em> the server as well as out of it, on a dedicated endpoint or
+    riding along with a player. <a href="/docs/sonn-client/">Sonn Client</a> is this, installed with
+    one command: the Pi next to the turntable offers its capture card here, reports the signal level
+    so the server can tell that someone has started playing, and the same box can also play a room,
+    take a phone over Bluetooth, or serve a Bang &amp; Olufsen remote.
   </li>
   <li>
-    <strong>The Sendspin source role</strong> — a part of the Sendspin spec that sonn contributed:
-    an endpoint can carry audio <em>into</em> the server as well as out of it, on a dedicated
-    endpoint or riding along with a player.
+    <strong>Manual ingest</strong> — for anything that can push a stream itself. Add the line-in under
+    Content and it is given a <strong>WebSocket</strong> and a <strong>TCP</strong> address of its own;
+    send PCM at either and it plays. Useful for a capture box that is already scripted, or for
+    hardware that speaks neither Sendspin nor anything else.
   </li>
 </ul>
 
 <p>
-  <a href="/docs/sonn-client/">Sonn Client</a> is the second of those, installed with one command: the
-  Pi next to the turntable offers its capture card here, and the same box can play a room, take a
-  phone over Bluetooth, or serve a Bang &amp; Olufsen remote. A line-in is a source, not a room's
-  property — any zone can select it, wherever the wire happens to reach.
+  A line-in is a source, not a room's property — any zone can select it, wherever the wire happens to
+  reach.
 </p>
 
 <h2>Announcements &amp; alerts</h2>
