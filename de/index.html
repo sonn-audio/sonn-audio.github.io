@@ -163,12 +163,12 @@
           </div>
 
           <!--
-            The room board, with the player's technical view peeking out behind it — the two
+            The room board, with the player's signal reading peeking out behind it — the two
             cards the product actually draws, stacked like they came off a desk.
           -->
           <div class="stack" id="stack" aria-hidden="true">
             <div class="stack-back">
-              <p class="stack-back-k">technical · wohnzimmer</p>
+              <p class="stack-back-k">signal · wohnzimmer</p>
               <p class="stack-back-v">
                 <span class="chiplet perfect">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
@@ -471,7 +471,11 @@
           </aside>
 
           <p class="sig-foot rise">
-            Der Web-Player zeigt diese technische Ansicht für jede Zone, live: das Quellformat, jede Stufe, die das Audio berührt hat, und das Urteil. <em>Bit-perfect</em>, <em>untouched</em> oder <em>altered</em> — mit Begründung. Und wenn du einfach nur Musik willst: Nimm den Ausgang, den du schon hast. Alles funktioniert, alles klingt gut, und nichts davon verlangt einen Gedanken an Sampleraten.
+            Der Player trägt diese Ablesung für jede Zone, live — eine Ansicht in ihm selbst statt einer
+            zweiten App: das Quellformat, jede Stufe, die das Audio berührt hat, und das Urteil.
+            <em>Bit-perfect</em>, <em>untouched</em> oder <em>altered</em> — mit der Begründung. Und wenn du einfach
+            Musik willst: nimm den Ausgang, den du schon hast. Alles funktioniert, alles klingt gut, und
+            nichts davon verlangt einen Gedanken an Abtastraten.
           </p>
         </div>
       </section>
@@ -588,15 +592,35 @@
 
               <dl class="rows">
                 <div class="row">
+                  <dt>Eine Seite pro Platte</dt>
+                  <dd>
+                    Am Schreibtisch ist das Cover die linke Seite und die Farbe der Platte die rechte: die
+                    Künstlerin, der Name, das Album, von dem er stammt, was als nächstes kommt, und jeder
+                    Raum am Fuß. Der Name wird in seinen Platz eingemessen, also verschiebt ein langer nie
+                    die Seite darunter — und eine Platte löst sich in die nächste auf, statt zu schneiden.
+                  </dd>
+                </div>
+                <div class="row">
                   <dt>Alles auf einmal durchsuchen</dt>
                   <dd>
                     Eine Suche über deine Bibliothek und jeden verbundenen Dienst, sortiert nach Art. Finde einen Titel, tippe ihn an, und er spielt im ausgewählten Raum.
                   </dd>
                 </div>
                 <div class="row">
+                  <dt>Ein Katalog wie ein Regal ausgelegt</dt>
+                  <dd>
+                    Jeder Dienst hinter seinem eigenen Zeichen, darunter das, was dieser Raum zuletzt gespielt hat.
+                    Eine Künstlerin bekommt eine Seite mit ihren Platten statt einer nummerierten Liste, und
+                    eine Bibliothek von Hunderten ordnet sich selbst unter ihre Buchstaben — mit einer Leiste
+                    an der Seite zum Springen.
+                  </dd>
+                </div>
+                <div class="row">
                   <dt>Favoriten aus jeder Zeile</dt>
                   <dd>
-                    Ein Stern sitzt an allem, was spielen kann — Browsing-Ergebnisse, Suchtreffer, Warteschlange, Verlauf — und legt es in die Favoriten der Zone: dieselben, durch die ein Loxone-Wandtaster oder eine Beoremote schaltet.
+                    Ein Herz sitzt an allem, was spielen kann — Browsing-Ergebnisse, Suchtreffer, Warteschlange,
+                    Verlauf — und legt es in die Favoriten der Zone: dieselben, durch die ein Loxone-Wandtaster
+                    oder eine Beoremote blättert.
                   </dd>
                 </div>
                 <div class="row">
@@ -617,10 +641,17 @@
             <!-- The player itself: a real screenshot, real pixels — nothing drawn around it. -->
             <div class="phone-wrap reveal">
               <figure class="player-shot">
-                <img src="../assets/shots/player-mobile.png" width="780" height="1440" alt="Der sonn Web-Player auf einem Handy, mit That Thing You Do von Ellem im Wohnzimmer" loading="lazy" />
+                <img src="../assets/shots/player-mobile.png" width="780" height="1688" alt="Der sonn Web-Player auf einem Handy: das Cover bis an beide Kanten, der Name darunter, die Transporttasten und der Regler des Raums" loading="lazy" />
               </figure>
             </div>
           </div>
+
+          <!-- Real pixels again, on a desk: the stage, where the sleeve is a whole page. -->
+          <figure class="shot reveal">
+            <div class="slab-chrome" aria-hidden="true"><i></i><i></i><i></i><span>player · stage · wohnzimmer</span></div>
+            <img src="../assets/shots/player-desktop.jpg" width="3024" height="1890" alt="Der sonn Web-Player am Rechner: das Albumcover füllt die linke Seite, die rechte trägt die Künstlerin, den Titel, die Zeitleiste, die Transporttasten und die anderen Räume" loading="lazy" />
+            <figcaption class="shot-caption mono">die bühne — das cover ist die linke seite, die farbe der platte die rechte</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -1680,7 +1711,7 @@ npm start"><span class="c-com"># Node.js 20+</span>
         $('n-out').textContent = out.device;
         $('n-out-f').textContent = resamples ? fmt : src.rate;
 
-        // The three verdicts the player's technical view hands out, with the reason.
+        // The three verdicts the player's signal reading hands out, with the reason.
         const badge = $('verdict');
         const label = $('verdict-label');
         const why = $('verdict-why');

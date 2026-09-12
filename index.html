@@ -164,12 +164,12 @@
           </div>
 
           <!--
-            The room board, with the player's technical view peeking out behind it — the two
+            The room board, with the player's signal reading peeking out behind it — the two
             cards the product actually draws, stacked like they came off a desk.
           -->
           <div class="stack" id="stack" aria-hidden="true">
             <div class="stack-back">
-              <p class="stack-back-k">technical · living room</p>
+              <p class="stack-back-k">signal · living room</p>
               <p class="stack-back-v">
                 <span class="chiplet perfect">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
@@ -498,8 +498,8 @@
           </aside>
 
           <p class="sig-foot rise">
-            The web player shows this technical view for every zone, live: the source format, every
-            stage that touched the audio, and the verdict.
+            The player carries this reading for every zone, live — a view inside it rather than a
+            second app: the source format, every stage that touched the audio, and the verdict.
             <em>Bit-perfect</em>, <em>untouched</em>, or <em>altered</em> — with the reason. And if you just
             want music: use whatever output you already have. All of it works, all of it sounds good, and
             none of it needs a thought about sample rates.
@@ -628,6 +628,15 @@
 
               <dl class="rows">
                 <div class="row">
+                  <dt>A page per record</dt>
+                  <dd>
+                    On a desk the sleeve is the left page and the record's own colour is the right: the
+                    artist, the name, the album it came from, what is next, and every room along the
+                    foot. The name is measured into its place, so a long one never shifts the page under
+                    it — and one record dissolves into the next rather than cutting.
+                  </dd>
+                </div>
+                <div class="row">
                   <dt>Search everything at once</dt>
                   <dd>
                     One search across your library and every connected service, bucketed by kind. Find a
@@ -635,9 +644,17 @@
                   </dd>
                 </div>
                 <div class="row">
+                  <dt>A catalogue laid out like a shelf</dt>
+                  <dd>
+                    Every service behind its own mark, with what this room played lately underneath. An
+                    artist gets a page of their records rather than a numbered list, and a library of
+                    hundreds files itself under its letters — with a rail down the side to jump.
+                  </dd>
+                </div>
+                <div class="row">
                   <dt>Favourites from any row</dt>
                   <dd>
-                    A star sits on everything that can play — browse results, search hits, queue entries,
+                    A heart sits on everything that can play — browse results, search hits, queue entries,
                     recents — and adds it to the zone's favourites: the same ones a Loxone wall switch or
                     a Beoremote cycles through.
                   </dd>
@@ -663,10 +680,17 @@
             <!-- The player itself: a real screenshot, real pixels — nothing drawn around it. -->
             <div class="phone-wrap reveal">
               <figure class="player-shot">
-                <img src="assets/shots/player-mobile.png" width="780" height="1440" alt="The sonn web player on a phone, playing That Thing You Do by Ellem in the living room" loading="lazy" />
+                <img src="assets/shots/player-mobile.png" width="780" height="1688" alt="The sonn web player on a phone: the sleeve to both edges, the name under it, the transport and the room's fader" loading="lazy" />
               </figure>
             </div>
           </div>
+
+          <!-- Real pixels again, on a desk: the stage, where the sleeve is a whole page. -->
+          <figure class="shot reveal">
+            <div class="slab-chrome" aria-hidden="true"><i></i><i></i><i></i><span>player · stage · living room</span></div>
+            <img src="assets/shots/player-desktop.jpg" width="3024" height="1890" alt="The sonn web player on a desktop: the album sleeve fills the left page, the right page carries the artist, the title, the timeline, the transport and the other rooms" loading="lazy" />
+            <figcaption class="shot-caption mono">the stage — the sleeve is the left page, the record's own colour the right</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -1769,7 +1793,7 @@ npm start"><span class="c-com"># Node.js 20+</span>
         $('n-out').textContent = out.device;
         $('n-out-f').textContent = resamples ? fmt : src.rate;
 
-        // The three verdicts the player's technical view hands out, with the reason.
+        // The three verdicts the player's signal reading hands out, with the reason.
         const badge = $('verdict');
         const label = $('verdict-label');
         const why = $('verdict-why');

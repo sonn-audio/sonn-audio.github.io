@@ -78,8 +78,8 @@
       "<span class=\"copy\">kopieren</span>"
     ],
     [
-      "technical · living room",
-      "technical · wohnzimmer"
+      "signal · living room",
+      "signal · wohnzimmer"
     ],
     [
       "source → sendspin → endpoint · no resampler in the path",
@@ -250,8 +250,8 @@
       "Ein Sendspin-Endpoint meldet, welche Formate er akzeptiert — und dieser akzeptiert das der Quelle. Also schickt der Server genau das: Die Samples der Datei selbst kommen unangetastet am Endpoint an. Nichts in der Kette hat ein Mitspracherecht — und nach der Übergabe gehört die Kette dir."
     ],
     [
-      "The web player shows this technical view for every zone, live: the source format, every stage that touched the audio, and the verdict. <em>Bit-perfect</em>, <em>untouched</em>, or <em>altered</em> — with the reason. And if you just want music: use whatever output you already have. All of it works, all of it sounds good, and none of it needs a thought about sample rates.",
-      "Der Web-Player zeigt diese technische Ansicht für jede Zone, live: das Quellformat, jede Stufe, die das Audio berührt hat, und das Urteil. <em>Bit-perfect</em>, <em>untouched</em> oder <em>altered</em> — mit Begründung. Und wenn du einfach nur Musik willst: Nimm den Ausgang, den du schon hast. Alles funktioniert, alles klingt gut, und nichts davon verlangt einen Gedanken an Sampleraten."
+      "The player carries this reading for every zone, live — a view inside it rather than a\n            second app: the source format, every stage that touched the audio, and the verdict.\n            <em>Bit-perfect</em>, <em>untouched</em>, or <em>altered</em> — with the reason. And if you just\n            want music: use whatever output you already have. All of it works, all of it sounds good, and\n            none of it needs a thought about sample rates.",
+      "Der Player trägt diese Ablesung für jede Zone, live — eine Ansicht in ihm selbst statt einer\n            zweiten App: das Quellformat, jede Stufe, die das Audio berührt hat, und das Urteil.\n            <em>Bit-perfect</em>, <em>untouched</em> oder <em>altered</em> — mit der Begründung. Und wenn du einfach\n            Musik willst: nimm den Ausgang, den du schon hast. Alles funktioniert, alles klingt gut, und\n            nichts davon verlangt einen Gedanken an Abtastraten."
     ],
     [
       "<p class=\"eyebrow\">content</p>",
@@ -330,8 +330,8 @@
       "Favoriten aus jeder Zeile"
     ],
     [
-      "A star sits on everything that can play — browse results, search hits, queue entries, recents — and adds it to the zone's favourites: the same ones a Loxone wall switch or a Beoremote cycles through.",
-      "Ein Stern sitzt an allem, was spielen kann — Browsing-Ergebnisse, Suchtreffer, Warteschlange, Verlauf — und legt es in die Favoriten der Zone: dieselben, durch die ein Loxone-Wandtaster oder eine Beoremote schaltet."
+      "A heart sits on everything that can play — browse results, search hits, queue entries,\n                    recents — and adds it to the zone's favourites: the same ones a Loxone wall switch or\n                    a Beoremote cycles through.",
+      "Ein Herz sitzt an allem, was spielen kann — Browsing-Ergebnisse, Suchtreffer, Warteschlange,\n                    Verlauf — und legt es in die Favoriten der Zone: dieselben, durch die ein Loxone-Wandtaster\n                    oder eine Beoremote blättert."
     ],
     [
       "The queue, grouping and a 10-band EQ",
@@ -350,8 +350,8 @@
       "Zwei Handys, das Wandpanel und die Loxone-App zeigen denselben Zustand, live — nichts pollt, und eine Änderung von irgendwo erscheint überall."
     ],
     [
-      "The sonn web player on a phone, playing That Thing You Do by Ellem in the living room",
-      "Der sonn Web-Player auf einem Handy, mit That Thing You Do von Ellem im Wohnzimmer"
+      "The sonn web player on a phone: the sleeve to both edges, the name under it, the transport and the room's fader",
+      "Der sonn Web-Player auf einem Handy: das Cover bis an beide Kanten, der Name darunter, die Transporttasten und der Regler des Raums"
     ],
     [
       "The sonn Admin UI Zones screen: four zones named Living room, Kitchen, Study and Bedroom, each with AirPlay, Spotify Connect and DLNA receiver chips",
@@ -1032,6 +1032,34 @@
     [
       "<a href=\"/docs/sonn-client/\">Sonn Client</a> is one command on a Pi: it registers\n                itself, reports its sound cards, and waits here to be given a room. The same box can\n                also carry the turntable in as a line-in, take a phone over Bluetooth, or serve a\n                Bang &amp; Olufsen remote — each switched on separately, and none of it configured on\n                the device.",
       "<a href=\"/docs/sonn-client/\">Sonn Client</a> ist ein Befehl auf einem Pi: Er meldet sich an, nennt seine Soundkarten und wartet hier darauf, einen Raum zu bekommen. Dieselbe Box bringt auch den Plattenspieler als Line-in herein, nimmt ein Telefon per Bluetooth an oder bedient eine Bang &amp; Olufsen Fernbedienung — jedes einzeln zuschaltbar, und nichts davon wird auf dem Gerät konfiguriert."
+    ],
+    [
+      "A page per record",
+      "Eine Seite pro Platte"
+    ],
+    [
+      "On a desk the sleeve is the left page and the record's own colour is the right: the\n                    artist, the name, the album it came from, what is next, and every room along the\n                    foot. The name is measured into its place, so a long one never shifts the page under\n                    it — and one record dissolves into the next rather than cutting.",
+      "Am Schreibtisch ist das Cover die linke Seite und die Farbe der Platte die rechte: die\n                    Künstlerin, der Name, das Album, von dem er stammt, was als nächstes kommt, und jeder\n                    Raum am Fuß. Der Name wird in seinen Platz eingemessen, also verschiebt ein langer nie\n                    die Seite darunter — und eine Platte löst sich in die nächste auf, statt zu schneiden."
+    ],
+    [
+      "A catalogue laid out like a shelf",
+      "Ein Katalog wie ein Regal ausgelegt"
+    ],
+    [
+      "Every service behind its own mark, with what this room played lately underneath. An\n                    artist gets a page of their records rather than a numbered list, and a library of\n                    hundreds files itself under its letters — with a rail down the side to jump.",
+      "Jeder Dienst hinter seinem eigenen Zeichen, darunter das, was dieser Raum zuletzt gespielt hat.\n                    Eine Künstlerin bekommt eine Seite mit ihren Platten statt einer nummerierten Liste, und\n                    eine Bibliothek von Hunderten ordnet sich selbst unter ihre Buchstaben — mit einer Leiste\n                    an der Seite zum Springen."
+    ],
+    [
+      "player · stage · living room",
+      "player · stage · wohnzimmer"
+    ],
+    [
+      "The sonn web player on a desktop: the album sleeve fills the left page, the right page carries the artist, the title, the timeline, the transport and the other rooms",
+      "Der sonn Web-Player am Rechner: das Albumcover füllt die linke Seite, die rechte trägt die Künstlerin, den Titel, die Zeitleiste, die Transporttasten und die anderen Räume"
+    ],
+    [
+      "the stage — the sleeve is the left page, the record's own colour the right",
+      "die bühne — das cover ist die linke seite, die farbe der platte die rechte"
     ]
   ]
 }
