@@ -24,8 +24,9 @@
 </p>
 
 <div class="note">
-  Any zones you set up yourself are kept while Loxone is connected and return when you disconnect.
-  Enabling or disabling the integration starts and stops only the Loxone protocol stack — it takes
+  Once paired, the Miniserver decides which zones exist: zones you set up yourself that it does not
+  list are removed. If exactly one zone you made gives way to one new Miniserver player, that player
+  takes over its output and settings. Enabling or disabling the integration starts and stops only the Loxone protocol stack — it takes
   effect without a restart.
 </div>
 
@@ -33,7 +34,8 @@
 
 <p>
   The integration uses <code>7091</code> (native Loxone app protocol) and <code>7095</code> (Miniserver
-  protocol) — but only while it is enabled. Port <code>7090</code> carries everything else, always.
+  protocol), plus UDP <code>7070</code> so Loxone Config can discover the server — but only while it is
+  enabled. Port <code>7090</code> carries everything else, always.
 </p>
 
 <h2>How services appear to Loxone</h2>
@@ -44,16 +46,22 @@
   they keep their own name.
 </p>
 
+<p>
+  Radio Paradise sits under the Loxone radio tile, and the presets of a followed BluOS player appear in
+  the app's radio menu. The Miniserver can switch a player's AirPlay and Spotify Connect receiver on
+  and off, Loxone's fixed groups are applied, and a library rescan or a new network share can be
+  started from the Loxone app.
+
 <h2>Alerts</h2>
 
 <p>
   With the integration on, native Loxone alerts work as they do on the original hardware, alongside the
-  server's own text-to-speech and alert sounds — see <a href="/docs/content/">the alert engine</a>.
+  server's own text-to-speech, the buzzer and your own uploaded sounds — see <a href="/docs/content/">the alert engine</a>.
 </p>
 
 <h2>Credentials</h2>
 
 <p>
   When the Loxone integration is connected, Miniserver credentials work as an additional login next to
-  sonn's own local accounts.
+  sonn's own local accounts — in the Admin UI and in Subsonic apps.
 </p>
