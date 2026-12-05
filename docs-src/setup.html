@@ -3,7 +3,8 @@
 <h1>First setup</h1>
 
 <p>
-  Open the Admin UI at <code>http://&lt;server-ip&gt;:7090</code>. On first launch it asks you to
+  Open <code>http://&lt;server-ip&gt;:7090</code> and choose <strong>Admin</strong>, or go straight to
+  <code>/admin/</code>. On first launch it asks you to
   create an admin account. A fresh install has no zones and nothing shared yet, so the whole setup is
   three steps — and only the first two are required.
 </p>
@@ -33,15 +34,16 @@
 
 <p>
   sonn has its own local user store. The first launch asks you to create an admin account, and sessions
-  persist across restarts. The Subsonic API and the network drive authenticate against these same
-  accounts. When the Loxone integration is connected, Miniserver credentials work as an additional
-  login.
+  persist across restarts. More accounts are added under <strong>Access → Accounts</strong>: an admin
+  account signs in here and changes settings, the others can only stream, through Subsonic and the
+  network drive. When the Loxone integration is connected, Miniserver credentials work as an
+  additional login, and a Miniserver account that has signed in shows up in that list too.
 </p>
 
 <h2>Where everything lives</h2>
 
 <p>
-  Configuration, logs, the library index and caches all live in the <code>data</code> folder you
+  Configuration, the library index and caches all live in the <code>data</code> folder you
   mounted at install time. Backing up that folder backs up the install; moving it moves the install.
   The Admin UI can also export and import the configuration under <strong>Setup</strong>.
 </p>
