@@ -4,8 +4,8 @@
 
 <p>
   A Raspberry Pi, or any comparable Linux box, turned into part of the audio system with one command.
-  It holds no settings of its own: it reports the hardware it has, and what that hardware is used for
-  is decided here, on the server.
+  It keeps almost nothing locally — its identity and, at most, which server to use. It reports the
+  hardware it has, and what that hardware is used for is decided here, on the server.
 </p>
 
 <pre>curl -fsSL https://raw.githubusercontent.com/sonn-audio/sonn-client/main/install.sh | sudo bash</pre>
@@ -13,7 +13,8 @@
 <p>
   That is the whole device-side setup. The client finds the server on the network, registers, lists
   the sound cards it can play through and record from, and waits to be given a room. It appears under
-  <strong>Setup → Sonn Client</strong> the moment it does.
+  <strong>Setup → Sonn Client</strong> the moment it does. Builds exist for 64-bit x86 and for every
+  Raspberry Pi from the Zero and Pi&nbsp;1 up to the Pi&nbsp;5; Linux only.
 </p>
 
 <h2>Four jobs, all optional</h2>
@@ -33,7 +34,9 @@
 <p>
   They are independent of one another. The Pi at the record player can do the input and the Bluetooth
   with no speaker attached at all, while the room that audio ends up in is a different box across the
-  house. A box with nothing but a DAC does only the speaker. You pick per device, in the Admin UI.
+  house. A box with nothing but a DAC does only the speaker. Speakers and inputs are set on the device
+  under <strong>Setup → Sonn Client</strong>; Bluetooth and the remote are switched on per room under
+  <strong>Zones</strong>, and use the room's own speaker box unless you pick another.
 </p>
 
 <h2>The speaker</h2>
@@ -57,15 +60,18 @@
   <strong>Volume goes to the sound card's own mixer</strong> where the card has one, with the software
   mixer left at unity — attenuating twice costs resolution and makes the slider behave oddly. Per
   speaker you can force this either way, or point it at a script for an amplifier with a volume of
-  its own.
+  its own. The <strong>volume scale</strong> decides how a percentage lands on that mixer: spread by
+  loudness suits most speakers; one that shows its own number — a Bang &amp; Olufsen on 0–90, say — is
+  better on its own scale, so the two match.
 </p>
 
 <h2>The input</h2>
 
 <p>
   A capture device on the Pi becomes a line-in the whole house can select: a turntable in the study,
-  a CD player beside the amplifier. The client reports the level, so the server can tell that someone
-  has started playing, and the room follows.
+  a CD player beside the amplifier. To make it playable, add a line-in for it under
+  <strong>Content</strong>. The client reports the level and whether there is audio on the wire, so a
+  room that has the input selected starts the moment the record does.
 </p>
 
 <p>
@@ -73,11 +79,16 @@
   which is why the Pi at the turntable needs no speaker of its own.
 </p>
 
+<p>
+  An input can have a <strong>control script</strong>: it switches the equipment on when a room selects
+  it, and passes play, pause and skip on to it.
+</p>
+
 <h2>Bluetooth</h2>
 
 <p>
-  Switch it on for a room and the device becomes discoverable under that room's name. A phone pairs
-  with it, and what it plays arrives as an ordinary source: title, artist, album and the position on
+  Switch it on for a room and press <strong>Pair</strong>: for the next two minutes (adjustable) the
+  device is findable under that room's name, optionally behind a passkey. A phone pairs with it, and what it plays arrives as an ordinary source: title, artist, album and the position on
   the phone's own timeline come with it, the phone's volume slider drives the room, and the room's
   name shows on the phone.
 </p>
@@ -104,18 +115,29 @@
 </p>
 
 <p>
-  Pairing is a button in the Admin UI, on the room the remote belongs to. Volume is applied on the
-  device, so it keeps working while the server is briefly away.
+  Pairing is a button in the Admin UI, on the room the remote belongs to — or
+  <code>sudo sonn-client pair-remote</code> on the device. Volume is applied on the device, so it keeps
+  working while the server is briefly away. While a phone plays over Bluetooth, a paired Beoremote One
+  is put off the air, and called back when the phone is done.
 </p>
 
 <h2>Which server it attaches to</h2>
 
 <p>
-  The client discovers audioservers over mDNS and attaches to what it finds. With more than one on the
-  network, name the one you want in <code>/etc/sonn-client/config.toml</code>:
+  The client announces itself to every audioserver it finds over mDNS. With one server, that server
+  takes it on. With several, it shows on each of them as <strong>Not claimed yet</strong> until you
+  press <strong>Use this speaker here</strong> on one; the others let it go. It remembers that choice
+  across restarts.
+</p>
+
+<p>
+  To pin a server in advance instead, or where mDNS does not reach, name it in
+  <code>/etc/sonn-client/config.toml</code>:
 </p>
 
 <pre>preferred_server_name = "Living room"   # the name the server advertises
+# or by its MAC address:
+preferred_server_mac = "dc:a6:32:00:00:01"
 # or, where mDNS does not cross a VLAN:
 server_url = "http://192.168.1.20:7090"</pre>
 
@@ -128,9 +150,10 @@ server_url = "http://192.168.1.20:7090"</pre>
 <h2>Keeping it up to date</h2>
 
 <p>
-  The server publishes a client version and the devices install it themselves, verified against a
-  checksum, and never while the room is playing. Under <strong>Setup → Sonn Client</strong> you see
-  what every box runs and can set the version for all of them at once.
+  Under <strong>Setup → Sonn Client</strong> you see what every box runs and, when a newer client is
+  out, move them all to it with <strong>Update speakers</strong>. Each installs it on its next
+  check-in, verified against a checksum and never while the room is playing — and puts its previous
+  version back by itself if the new one will not start.
 </p>
 
 <h2>When something is wrong</h2>
@@ -146,7 +169,8 @@ sonn-client devices            # the sound cards the server is offered
 sonn-client devices --log-level debug   # ...including the ones left out, and why</pre>
 
 <div class="note">
-  A device that has vanished from the Admin UI has usually been given a new identity — a fresh install
-  generates one. The old entry stays until you remove it, because a speaker that is merely unplugged
-  should not take its room's settings with it.
+  A device that shows up twice has been given a new identity — a freshly flashed card generates one;
+  reinstalling the client keeps the old one. The old entry stays, offline, until you remove it,
+  because a speaker that is merely unplugged should not take its room's settings with it. A device
+  that has vanished altogether was claimed by another server.
 </div>
