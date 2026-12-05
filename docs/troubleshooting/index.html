@@ -104,9 +104,10 @@
 <h2>The server won't start: port in use</h2>
 
 <p>
-  Port <code>7090</code> must be free on the host — host networking bypasses port publishing, so
-  another service on 7090 collides directly. With Loxone enabled, <code>7091</code> and
-  <code>7095</code> join in.
+  Ports <code>7090</code>, <code>1704</code> and <code>7080</code> must be free on the host — host
+  networking bypasses port publishing, so another service on one of them collides directly. A
+  snapserver on the same host takes 1704. With Loxone enabled, <code>7091</code> and <code>7095</code>
+  join in. The full list is in <a href="/docs/install/">Install</a>.
 </p>
 
 <h2>A GPIO relay does nothing</h2>
@@ -130,6 +131,13 @@
   Linux host. On Windows, point the library at a local folder instead.
 </p>
 
+<p>
+  From Docker, the container needs the <code>SYS_ADMIN</code> and <code>DAC_READ_SEARCH</code>
+  capabilities and an unconfined AppArmor profile; the published compose file has them. Without the
+  AppArmor exception the mount fails with <code>mount error(13): Permission denied</code> even on a
+  correct share. Under rootless Docker, mount the share on the host and pass the folder in as a volume.
+</p>
+
 <h2>Loxone pairing does not complete</h2>
 
 <ul>
@@ -142,16 +150,17 @@
 <h2>Where the logs live</h2>
 
 <p>
-  In the Admin UI under <strong>Logs</strong>, live; and on disk in the <code>data</code> folder. The
-  Setup page's <strong>Copy diagnostics</strong> button collects what an issue report needs.
+  In the Admin UI under <strong>Logs</strong>, live, with Copy and Download; otherwise in the container
+  output (<code>docker logs sonn-core</code>). They are not written to disk. For an issue report, the
+  Setup page's <strong>Copy diagnostics</strong> button copies versions and runtime — add a log excerpt
+  from <strong>Logs</strong>.
 </p>
 
 <h2>Something else?</h2>
 
 <p>
-  The <a href="https://github.com/sonn-audio/core/blob/main/README.md" rel="noopener">README</a> and
-  <a href="https://github.com/sonn-audio/core/blob/main/INTEGRATING.md" rel="noopener">INTEGRATING.md</a>
-  go deeper on every topic here, and the
+  The <a href="/docs/reference/">API reference</a> goes deeper on everything an integration touches,
+  and the
   <a href="https://github.com/sonn-audio/core/issues" rel="noopener">issue tracker</a> is read.
 </p>
 

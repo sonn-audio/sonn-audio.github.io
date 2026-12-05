@@ -10,8 +10,8 @@
 <h2>Requirements</h2>
 
 <ul>
-  <li><strong>Docker</strong> (recommended) — the quickest way to run the server. It can also run directly on Node.js 20 or newer.</li>
-  <li><strong>Port 7090</strong> free on the host. The Loxone integration additionally uses 7091 and 7095, but only while it is enabled.</li>
+  <li><strong>Docker</strong> (recommended) — the quickest way to run the server. It can also run directly on Node.js 24 or newer. The published image is built for 64-bit hosts: amd64 and arm64.</li>
+  <li><strong>Ports 7090, 1704 and 7080</strong> free on the host — the server does not start without them. The Loxone integration additionally uses 7091, 7095 and 7070, but only while it is enabled.</li>
   <li>A <strong>Linux host</strong> if you want to mount a network share as your music library — this needs Unix mount tooling such as <code>mount.cifs</code>. On Windows, point the library at a local folder instead.</li>
 </ul>
 
@@ -21,8 +21,13 @@
   </thead>
   <tbody>
     <tr><td><code>7090</code></td><td>Admin UI, web player, public API, Subsonic API, WebDAV, DLNA, audio streams</td><td>always</td></tr>
+    <tr><td><code>1704</code></td><td>Snapcast clients</td><td>always</td></tr>
+    <tr><td><code>7080</code></td><td>Line-in ingest over TCP</td><td>always</td></tr>
+    <tr><td><code>3483</code></td><td>Squeezelite players (SlimProto)</td><td>always</td></tr>
+    <tr><td><code>1900/udp</code></td><td>DLNA/UPnP announcements (SSDP)</td><td>always</td></tr>
     <tr><td><code>7091</code></td><td>Loxone native app protocol</td><td>Loxone enabled</td></tr>
     <tr><td><code>7095</code></td><td>Loxone Miniserver protocol</td><td>Loxone enabled</td></tr>
+    <tr><td><code>7070/udp</code></td><td>Loxone Config discovery</td><td>Loxone enabled</td></tr>
   </tbody>
 </table>
 
@@ -34,8 +39,10 @@ docker compose up -d</pre>
 <p>
   That starts a container named <code>sonn-core</code> in <strong>host network mode</strong>, which is
   what lets the server discover Sonos, Chromecast, AirPlay and DLNA devices on your network without
-  extra flags. Because host mode bypasses port publishing, make sure ports 7090, 7091 and 7095 are free
-  on the host.
+  extra flags. Because host mode bypasses port publishing, make sure the ports above are free on the
+  host — a snapserver already running there takes 1704. The compose file also grants the two
+  capabilities and the AppArmor exception that mounting a network share from inside the container
+  needs.
 </p>
 
 <p>
@@ -55,10 +62,16 @@ docker compose up -d</pre>
 <pre>docker run -d \
   --name sonn-core \
   --network host \
+  --cap-add SYS_ADMIN --cap-add DAC_READ_SEARCH \
+  --security-opt apparmor=unconfined \
   -v $(pwd)/data:/app/data \
   ghcr.io/sonn-audio/core:latest</pre>
 
-<p>Then open <code>http://&lt;server-ip&gt;:7090</code> and continue with <a href="/docs/setup/">First setup</a>.</p>
+<p>
+  The capabilities and the AppArmor option are only needed to mount a network share as the library;
+  leave them out if your music is in a local folder. Then open <code>http://&lt;server-ip&gt;:7090</code>
+  and continue with <a href="/docs/setup/">First setup</a>.
+</p>
 
 <h2>Bridge networking</h2>
 
@@ -68,15 +81,19 @@ docker compose up -d</pre>
   <code>--network host</code> and publish the ports instead:
 </p>
 
-<pre>-p 7090:7090 -p 7091:7091 -p 7095:7095</pre>
+<pre>-p 7090:7090 -p 1704:1704 -p 7080:7080 -p 3483:3483 -p 7091:7091 -p 7095:7095</pre>
 
 <h2>Without Docker</h2>
 
-<p>Needs Node.js 20 or newer (Docker images and CI build on Node 24) and npm.</p>
+<p>
+  Needs Node.js 24 or newer and npm, and ffmpeg from your distribution, built with libsoxr, libmp3lame
+  and libopus — the static binary npm brings along cannot resolve host names, so radio and casting
+  fail with it.
+</p>
 
 <pre>git clone https://github.com/sonn-audio/core.git
 cd core
-mkdir -p data          # config, logs and cache live here
+mkdir -p data          # config, library index and caches live here
 npm install
 npm run build
 npm start</pre>
@@ -91,3 +108,10 @@ npm start</pre>
 
 <pre>docker compose -f docker-compose.yml -f docker-compose.build.yml build
 docker compose up -d</pre>
+
+<h2>Updating</h2>
+
+<p>
+  <strong>Setup → Updates</strong> shows the installed and the latest version and can install it. From
+  the shell: <code>docker compose pull &amp;&amp; docker compose up -d</code>.
+</p>
