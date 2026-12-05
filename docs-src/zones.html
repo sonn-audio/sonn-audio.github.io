@@ -75,10 +75,12 @@
 </p>
 
 <p>
-  The other outputs share the ambition: wherever the protocol can switch formats, sonn follows the
-  source there too. A conversion happens only where a fixed format is forced — AirPlay takes
-  16-bit/44.1&nbsp;kHz, many speakers top out at 48&nbsp;kHz — and then exactly once, with a good
-  resampler (SoX, 28-bit precision). The player reports it honestly, per zone.
+  The other outputs share the ambition as far as each one allows. Squeezelite gets hi-res up to the
+  highest rate the player reports, and 24-bit with it; BluOS up to 24-bit/192&nbsp;kHz. Sonos, Google Cast and DLNA get 44.1 or
+  48&nbsp;kHz, matched to the source, at 16-bit. AirPlay is fixed at 16-bit/44.1&nbsp;kHz by the
+  protocol, and a Snapcast stream runs at a fixed 16-bit/48&nbsp;kHz. Where a conversion is forced,
+  it happens exactly once, with a good resampler (SoX, 28-bit precision). The player reports it
+  honestly, per zone.
 </p>
 
 <p>Two things deliberately stay out of the audio path either way:</p>

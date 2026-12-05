@@ -60,9 +60,10 @@
   That is the goal on every output, and guaranteed on the one built for it. A Sendspin endpoint
   announces the formats it accepts, sonn follows the source, and the endpoint receives the file's
   own samples, unchanged — sonn's chain ends there; what the samples meet next, a USB DAC or an
-  amplifier, is yours. On the other outputs sonn follows the source wherever the protocol can switch
-  formats, and converts only where a fixed format is forced (AirPlay's 44.1&nbsp;kHz, a speaker's
-  48&nbsp;kHz ceiling) — once, well: SoX at 28-bit precision. The web player shows the true signal
+  amplifier, is yours. On the other outputs it goes as far as each one allows: Squeezelite gets hi-res up to what the
+  player reports, Sonos, Cast and DLNA get 44.1 or 48&nbsp;kHz at 16-bit, and AirPlay
+  (16-bit/44.1&nbsp;kHz) and Snapcast (16-bit/48&nbsp;kHz) run at one fixed format. Where a
+  conversion is forced it happens once, well: SoX at 28-bit precision. The web player shows the true signal
   path of every zone, with the verdict and the reason, and the <a href="/">landing page</a> has an
   interactive version of exactly that view.
 </p>
