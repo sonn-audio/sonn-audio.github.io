@@ -1,4 +1,4 @@
-<!-- description: Access in sonn: DLNA/UPnP MediaServer, the Subsonic API, the WebDAV network drive, the built-in web player and the public HTTP API. -->
+<!-- description: Access in sonn: DLNA/UPnP MediaServer, the Subsonic API, the WebDAV network drive, the built-in web player, MQTT and the public HTTP API. -->
 <p class="eyebrow">using it</p>
 <h1>Access</h1>
 
@@ -57,6 +57,18 @@
 <p>
   The player also registers itself as a local destination — select it as a room and play, and it plays
   right there in the browser.
+</p>
+
+<h2 id="mqtt">Home automation (MQTT)</h2>
+
+<p>
+  Sends what each zone is playing to your MQTT broker, and takes instructions back the same way — so
+  Home Assistant, Node-RED or Loxone can show what is on and control it without asking the server over
+  and over. Each zone is published as retained topics under <code>sonn/zones/&lt;zone number&gt;</code>,
+  as one message with everything in it and as one topic per value; publish to
+  <code>…/set/volume</code>, <code>…/set/state</code> and the like to control it. Off by default; the
+  topic prefix can be changed so two servers share a broker, and the playing position is opt-in because
+  it changes every second. Topics and payloads are in <a href="/docs/ref-mqtt/">the MQTT reference</a>.
 </p>
 
 <h2>Your own software</h2>

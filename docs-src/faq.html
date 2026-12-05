@@ -29,7 +29,8 @@
 <h2>What hardware does it need?</h2>
 
 <p>
-  Anything that runs Docker or Node.js&nbsp;20+ — a NAS, a mini-PC, a single-board computer, the
+  Anything that runs Docker or Node.js&nbsp;24+ — a NAS, a mini-PC, a single-board computer with a
+  64-bit OS (the image is amd64/arm64), the
   machine that already runs your other services. There is no cloud component and no account with us;
   see the <a href="/docs/install/">install guide</a> for the one command.
 </p>
@@ -37,7 +38,8 @@
 <h2>Which streaming services does it support?</h2>
 
 <p>
-  Spotify, Apple Music, Tidal, Deezer, YouTube Music, YouTube and SoundCloud — plus Music Assistant
+  Spotify, Apple Music, Tidal, Amazon Music (experimental), Deezer, YouTube Music, YouTube and
+  SoundCloud — plus Music Assistant
   as a source, which brings its own providers along. Several accounts of one service can coexist, and
   every account is served on to every consumer: the web player, Loxone, DLNA devices and Subsonic
   apps alike. Details in <a href="/docs/content/">Content</a>.
@@ -84,7 +86,7 @@
 <h2>How does Home Assistant fit in?</h2>
 
 <p>
-  Today over <a href="/docs/access/">MQTT and the HTTP API</a>: every zone is published as retained
+  Today over <a href="/docs/access/#mqtt">MQTT</a> and <a href="/docs/reference/">the HTTP API</a>: every zone is published as retained
   topics that HA consumes without custom code, and control is publishing a value back. A native Home
   Assistant integration is on the roadmap to make it one-click.
 </p>
