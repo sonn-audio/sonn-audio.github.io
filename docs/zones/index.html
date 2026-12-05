@@ -120,8 +120,15 @@
 <h2>Outputs</h2>
 
 <p>
-  Sendspin, Google Cast (Chromecast), Sonos, AirPlay, DLNA/UPnP renderers, Snapcast, Squeezelite, and
-  Music Assistant players.
+  Sendspin, Google Cast (Chromecast — also through the Sendspin or Snapcast Cast receiver), Sonos,
+  BluOS (Bluesound, NAD), AirPlay, DLNA/UPnP renderers, Snapcast, Squeezelite, and Music Assistant
+  players.
+</p>
+
+<p>
+  A zone on a speaker that plays by itself — Sonos, BluOS, Music Assistant, a Bang &amp; Olufsen
+  BeoLink device — can also follow what that speaker is doing and control it, so the room shows the
+  right thing when someone uses the speaker's own app.
 </p>
 
 <h3 id="sendspin">Sendspin, and the signal path</h3>
@@ -162,14 +169,20 @@
 
 <ul>
   <li><strong>Volume</strong> is applied by the device, not by the server, so turning it down costs no resolution.</li>
-  <li><strong>The equalizer and crossfade</strong> are per zone and off by default. Switching either on is a choice to process the audio, and the player says so while it is on.</li>
+  <li><strong>The equalizer</strong> (per zone) <strong>and crossfade</strong> (server-wide) are off by default. Switching either on is a choice to process the audio, and the player says so while it is on.</li>
 </ul>
+
+<p>
+  Loudness compensation, and any gain such as Spotify's volume normalisation, count as processing too,
+  and the player names them.
+</p>
 
 <p>
   The web player's signal view shows all of this per zone, live: the source format, every stage that
   touched the audio, and the verdict — <em>bit-perfect</em>, <em>untouched</em>, or <em>altered</em>,
-  with the reason. If it says "resampled — this output is fixed at 48&nbsp;kHz", that is the output's
-  ceiling talking, not a setting you missed.
+  with the reason. If it says "resampled — this speaker cannot play 192&nbsp;kHz", or "grouped with
+  Kitchen, which cannot play 192&nbsp;kHz", that is a device's limit talking, not a setting you missed.
+  A group plays one format, so its most limited room sets it.
 </p>
 
 <div class="note">
@@ -186,13 +199,18 @@
   Spotify Connect at a pair of Snapcast speakers or an old amplifier on a line-out, and it works.
 </p>
 
-<p>Available receivers: <strong>Spotify Connect</strong>, <strong>AirPlay</strong>, <strong>DLNA</strong>, <strong>line-in</strong>, <strong>Music Assistant</strong> — and one zone can offer them all at once.</p>
+<p>Available receivers: <strong>Spotify Connect</strong>, <strong>AirPlay</strong>, <strong>DLNA</strong>, <strong>line-in</strong>, <strong>Bluetooth</strong> (through a <a href="/docs/sonn-client/">Sonn Client</a>), <strong>Music Assistant</strong> — and one zone can offer them all at once.</p>
 
 <h2>Grouping</h2>
 
 <p>
-  Any rooms play in sync, regrouped on the fly — from the app, the wall panel, or a Loxone scene. The
-  kitchen joins the terrace for dinner and leaves again after.
+  Rooms on the same kind of output play in sync, regrouped on the fly — from the app, the wall panel,
+  or a Loxone scene. The kitchen joins the terrace for dinner and leaves again after.
+</p>
+
+<p>
+  To group across different outputs — a Sonos with a Sendspin speaker, say — switch on
+  <strong>Allow mixed groups</strong>. They then play together, but without sample-accurate sync.
 </p>
 
 <h2>Power management</h2>
@@ -223,24 +241,27 @@
 <p>
   When several zones share one amplifier, switch it as a group instead of per zone. Configure the group
   under <code>groups.powerGroups[]</code>, set each zone's <code>powerManager.powerGroupId</code> to
-  that group id, and give the group its own <code>powerManager.gpio</code> or
-  <code>powerManager.crelay</code>. The shared output turns on while any member is active and off
-  after the last one stops.
+  that group id, and give the group its own switching (<code>powerManager.gpio</code>,
+  <code>.crelay</code>, <code>.url</code> or <code>.udp</code>) and timing. The shared output turns on
+  while any member is active and off after the last one stops; <code>activeModes</code> stays per zone.
+  Zones that simply share one relay without a group work too: the relay goes off only when the last of
+  them stops.
 </p>
 
 <h3>Timing</h3>
 
 <ul>
   <li><code>activeModes</code> sets which states count as active (default <code>['play']</code>, so pause switches off)</li>
-  <li><code>playbackPreDelayMs</code> inserts a pre-delay so an amp can wake before the first sound</li>
+  <li><code>playbackPreDelayMs</code> inserts a pre-delay so an amp can wake before the first sound. It is skipped while the amp is still on, and also works without a switching method, for active speakers that wake on signal</li>
   <li><code>offDelayMs</code> delays switching off so short gaps don't cycle the amplifier (default 5 minutes; set <code>offDelayEnabled: false</code> for immediate)</li>
 </ul>
 
 <h3>HTTP power control</h3>
 
 <p>
-  For devices that need more than a simple GET, <code>url.offMethod</code> and <code>url.offBody</code>
-  can be used. The method defaults to GET; a configured body is sent as JSON. The ON side is optional —
+  For devices that need more than a simple GET, <code>url.onMethod</code>/<code>onBody</code> and
+  <code>url.offMethod</code>/<code>offBody</code> can be used. The method defaults to GET; an object
+  body is sent as JSON, a string body as written. The ON side is optional —
   for example for an autosensing amplifier:
 </p>
 
@@ -257,8 +278,9 @@
 
 <p>
   A zone can be controlled with a <strong>Beoremote One</strong> — bidirectionally. The server builds
-  the menu the remote shows: radio stations and room favourites appear directly as playable items on
-  the remote's screen, and any line-in device such as a turntable or CD player is listed too. Each of
+  the menu the remote shows: room favourites and any line-in device such as a turntable or CD player
+  appear directly as playable items on the remote's screen, and one submenu can hold your radio
+  stations or a folder from a service. The remote's list is short, so long lists are cut. Each of
   the coloured and dot buttons starts something in that room, and play, pause and skip route to
   whatever the room is playing, including a line-in device that can be driven.
 </p>
@@ -267,8 +289,9 @@
   Volume stays on the device itself, so it keeps working even if the server is briefly unreachable.
   The remote pairs with a <a href="/docs/sonn-client/">Sonn Client</a> in the room — a Raspberry Pi
   running one command — which serves the menu and forwards the keys here. It registers itself, so once
-  it is running you only pick which remote belongs to which zone in the Admin UI. A
-  <strong>Beoremote Essence</strong> works there too, with its five fixed buttons.
+  it is running you only pick which remote belongs to which zone in the Admin UI, and which models a
+  zone answers to. A <strong>Beoremote Essence</strong> works there too, with its five fixed buttons.
+  With a CD changer behind a line-in, keys 1–6 pick the disc.
 </p>
 
           <footer class="docs-foot">
