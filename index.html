@@ -234,13 +234,13 @@
         <div class="marquee" aria-hidden="true">
           <div class="marquee-track">
             <span>spotify</span><i></i><span>apple music</span><i></i><span>tidal</span><i></i><span>deezer</span><i></i>
-            <span>youtube music</span><i></i><span>soundcloud</span><i></i><span>tunein</span><i></i><span>radio paradise</span><i></i>
-            <span>airplay</span><i></i><span>chromecast</span><i></i><span>sonos</span><i></i><span>snapcast</span><i></i>
+            <span>youtube music</span><i></i><span>soundcloud</span><i></i><span>amazon music</span><i></i><span>tunein</span><i></i><span>radio paradise</span><i></i>
+            <span>airplay</span><i></i><span>chromecast</span><i></i><span>sonos</span><i></i><span>bluos</span><i></i><span>snapcast</span><i></i>
             <span>squeezelite</span><i></i><span>dlna</span><i></i><span>sendspin</span><i></i><span>spotify connect</span><i></i>
             <span>music assistant</span><i></i><span>subsonic</span><i></i><span>loxone</span><i></i><span>mqtt</span><i></i>
             <span>spotify</span><i></i><span>apple music</span><i></i><span>tidal</span><i></i><span>deezer</span><i></i>
-            <span>youtube music</span><i></i><span>soundcloud</span><i></i><span>tunein</span><i></i><span>radio paradise</span><i></i>
-            <span>airplay</span><i></i><span>chromecast</span><i></i><span>sonos</span><i></i><span>snapcast</span><i></i>
+            <span>youtube music</span><i></i><span>soundcloud</span><i></i><span>amazon music</span><i></i><span>tunein</span><i></i><span>radio paradise</span><i></i>
+            <span>airplay</span><i></i><span>chromecast</span><i></i><span>sonos</span><i></i><span>bluos</span><i></i><span>snapcast</span><i></i>
             <span>squeezelite</span><i></i><span>dlna</span><i></i><span>sendspin</span><i></i><span>spotify connect</span><i></i>
             <span>music assistant</span><i></i><span>subsonic</span><i></i><span>loxone</span><i></i><span>mqtt</span><i></i>
           </div>
@@ -259,7 +259,7 @@
             <p class="stat-k">bit-perfect, delivered untouched</p>
           </div>
           <div class="stat">
-            <p class="stat-n"><b data-count="8">8</b></p>
+            <p class="stat-n"><b data-count="9">9</b></p>
             <p class="stat-k">output protocols</p>
           </div>
           <div class="stat">
@@ -369,7 +369,7 @@
               </p>
               <ul class="door-list">
                 <li>Central control from the web player, Admin UI or a Loxone app</li>
-                <li>Group any rooms to play in perfect sync</li>
+                <li>Group rooms to play in perfect sync</li>
                 <li>Per-zone equalizer, volume limits, favorites and recents</li>
                 <li>Amp power switching over GPIO, USB relay or the network, per zone or shared</li>
               </ul>
@@ -487,10 +487,7 @@
               which is exactly how bit-perfect should work.
             </p>
             <p>
-              The rest of the house shares the ambition: sonn follows the source on every output
-              whose protocol can switch formats, and converts only where a fixed format is forced —
-              AirPlay's 44.1&nbsp;kHz, a speaker that tops out at 48 — once, well: SoX at 28-bit
-              precision. What makes Sendspin the preferred output is everything around that: the
+              The rest of the house shares the ambition as far as each output lets it: Squeezelite gets hi-res up to what the player reports, Sonos, Cast and DLNA get 44.1 or 48&nbsp;kHz at 16-bit, AirPlay and Snapcast run at one fixed format — and where a conversion is forced, it happens once, well: SoX at 28-bit precision. What makes Sendspin the preferred output is everything around that: the
               format is negotiated per track and guaranteed, and it carries more than playback — the
               visualizer role streams live analysis for VU meters and light scenes, and the source
               role brings line-in devices in, a part of the spec that started life here, in sonn.
@@ -546,8 +543,7 @@
               </span>
               <h3>Streaming services</h3>
               <p>
-                Spotify, Apple Music, Tidal, Deezer, YouTube Music, YouTube, SoundCloud — and Music
-                Assistant as a source, exposing its own providers.
+                Spotify, Apple Music, Tidal, Deezer, YouTube Music, YouTube, SoundCloud, Amazon Music (experimental) — and Music Assistant as a source, exposing its own providers.
               </p>
               <ul>
                 <li>Several accounts of one service can coexist</li>
@@ -564,8 +560,7 @@
               </span>
               <h3>Radio</h3>
               <p>
-                The TuneIn directory, Radio Paradise and your own custom streams — with artwork, through
-                any zone and any app in the house.
+                The TuneIn directory, Radio Paradise, SomaFM and your own custom streams — with artwork, through any zone and any app in the house.
               </p>
               <ul>
                 <li>TuneIn presets, and search across the full directory</li>
@@ -582,8 +577,8 @@
               <h3>Line-in</h3>
               <p>
                 The turntable or CD player, through any zone — carried in by the Sendspin source role
-                on a <a href="/docs/sonn-client/">Sonn Client</a> next to the equipment, or pushed to
-                a line-in's own WebSocket or TCP address.
+                on a <a href="/docs/sonn-client/">Sonn Client</a> next to the equipment, cast to the
+                line-in as a DLNA renderer, or pushed to it over WebSocket or TCP.
               </p>
               <ul>
                 <li>Optional Shazam track recognition</li>
@@ -604,8 +599,8 @@
                 the music returns. Built for home automation, and fully part of the API.
               </p>
               <ul>
-                <li>One call from your automation: <code>POST /zones/3/announce</code></li>
-                <li>Doorbell, alarm, dinner call — TTS built in, LoxBerry TTS over MQTT if you prefer</li>
+                <li>One call from your automation: <code>POST /zones/3/alert</code></li>
+                <li>Doorbell, alarm, dinner call — TTS built in, LoxBerry TTS over MQTT or any OpenAI-compatible speech server if you prefer, and your own uploaded sounds</li>
                 <li>Loxone-native when paired: bell, alarm, fire and TTS behave like the original</li>
               </ul>
             </div>
@@ -847,6 +842,10 @@
               <span><b>Sonos</b></span>
             </div>
             <div class="tile">
+              <span class="glyph">BL</span>
+              <span><b>BluOS</b></span>
+            </div>
+            <div class="tile">
               <span class="glyph">AP</span>
               <span><b>AirPlay</b></span>
             </div>
@@ -882,6 +881,7 @@
                   <span class="tag-chip ok">airplay</span>
                   <span class="tag-chip ok">dlna</span>
                   <span class="tag-chip ok">line-in</span>
+                  <span class="tag-chip ok">bluetooth</span>
                   <span class="tag-chip ok">music assistant</span>
                 </span>
               </dd>
@@ -889,8 +889,7 @@
             <div class="row">
               <dt>Grouping</dt>
               <dd>
-                Any rooms play in sync, regrouped on the fly. The kitchen joins the terrace for dinner and
-                leaves again after — from the app, the wall panel, or a Loxone scene.
+                Rooms on the same kind of output play in sync, regrouped on the fly — and across different outputs too, when you allow mixed groups. The kitchen joins the terrace for dinner and leaves again after — from the app, the wall panel, or a Loxone scene.
               </dd>
             </div>
             <div class="row">
@@ -927,8 +926,7 @@
               <p class="eyebrow">beoremote one</p>
               <h3 class="h3">Bidirectional control with the Beoremote One.</h3>
               <p class="remote-p">
-                Radio stations and room favourites appear directly as playable items on the remote's
-                screen — the server builds the list, the remote plays from it. Every coloured and dot
+                Room favourites and line-ins appear directly as playable items on the remote's screen, with your radio stations or a service folder one level down — the server builds the list, the remote plays from it. Every coloured and dot
                 button starts something in the room, and play, pause and skip route to whatever is
                 playing, including a line-in device that can be driven.
               </p>
@@ -1000,9 +998,7 @@
                 <li><span>Deploy and reboot the Miniserver. The icon turns green, and your zones arrive.</span></li>
               </ol>
               <p class="door-note">
-                Non-Spotify services are presented to the Miniserver as virtual Spotify accounts — the only
-                vocabulary Loxone clients have for them. Everywhere else they keep their own name.
-                Disconnecting takes effect without a restart, and your own zones return.
+                Non-Spotify services are presented to the Miniserver as virtual Spotify accounts — the only vocabulary Loxone clients have for them. Everywhere else they keep their own name. Connecting and disconnecting take effect without a restart.
               </p>
             </div>
 
@@ -1069,15 +1065,16 @@ sonn/zones/3/track/title    <span class="c-str">Song</span>
   <span class="c-str">"name"</span>: <span class="c-str">"Kitchen"</span>,
   <span class="c-str">"state"</span>: <span class="c-str">"playing"</span>,
   <span class="c-str">"track"</span>: <span class="c-key">{</span> <span class="c-str">"title"</span>: <span class="c-str">"Song"</span>, <span class="c-str">"artist"</span>: <span class="c-str">"Artist"</span>, <span class="c-str">"coverUrl"</span>: <span class="c-str">"…"</span> <span class="c-key">}</span>,
-  <span class="c-str">"output"</span>: <span class="c-key">{</span> <span class="c-str">"protocol"</span>: <span class="c-str">"sendspin"</span>, <span class="c-str">"format"</span>: <span class="c-key">{</span> <span class="c-str">"sampleRate"</span>: 192000, <span class="c-str">"bitDepth"</span>: 24 <span class="c-key">}</span> <span class="c-key">}</span>
+  <span class="c-str">"output"</span>: <span class="c-key">{</span> <span class="c-str">"protocol"</span>: <span class="c-str">"sendspin"</span> <span class="c-key">}</span>,
+  <span class="c-str">"format"</span>: <span class="c-key">{</span> <span class="c-str">"output"</span>: <span class="c-key">{</span> <span class="c-str">"sampleRate"</span>: 192000, <span class="c-str">"bitDepth"</span>: 24 <span class="c-key">}</span>, <span class="c-str">"bitPerfect"</span>: true <span class="c-key">}</span>
 <span class="c-key">}</span><span class="cursor" aria-hidden="true"></span></pre>
 
             <pre id="t-control" hidden><span class="c-com"># Pause the kitchen, then turn it down a notch</span>
-<span class="c-cmd">curl</span> -X PUT http://server:7090/api/v1/zones/3/state  -d <span class="c-str">'{"state":"paused"}'</span>
-<span class="c-cmd">curl</span> -X PUT http://server:7090/api/v1/zones/3/volume -d <span class="c-str">'{"volume":"-5"}'</span>
+<span class="c-cmd">curl</span> -X POST http://server:7090/api/v1/zones/3/pause
+<span class="c-cmd">curl</span> -X PUT http://server:7090/api/v1/zones/3/volume -d <span class="c-str">'{"delta":-5}'</span>
 
 <span class="c-com"># Say something in the kitchen; the music ducks and returns</span>
-<span class="c-cmd">curl</span> -X POST http://server:7090/api/v1/zones/3/announce -d <span class="c-str">'{"text":"Dinner!"}'</span><span class="cursor" aria-hidden="true"></span></pre>
+<span class="c-cmd">curl</span> -X POST http://server:7090/api/v1/zones/3/alert -d <span class="c-str">'{"kind":"tts","text":"Dinner!"}'</span><span class="cursor" aria-hidden="true"></span></pre>
 
             <pre id="t-events" hidden><span class="c-com"># Follow every change — one subscription, no polling, ever</span>
 <span class="c-cmd">curl</span> -N http://server:7090/api/v1/events
@@ -1160,14 +1157,14 @@ data: <span class="c-key">{</span><span class="c-str">"type"</span>:<span class=
                 <pre id="q-node" hidden data-copy="git clone https://github.com/sonn-audio/core.git &amp;&amp; cd core
 mkdir -p data
 npm install &amp;&amp; npm run build
-npm start"><span class="c-com"># Node.js 20+</span>
+npm start"><span class="c-com"># Node.js 24+, and ffmpeg from your distribution</span>
 <span class="c-cmd">git</span> clone https://github.com/sonn-audio/core.git &amp;&amp; cd core
 <span class="c-cmd">mkdir</span> -p data
 <span class="c-cmd">npm</span> install &amp;&amp; npm run build
 <span class="c-cmd">npm</span> start<span class="cursor" aria-hidden="true"></span></pre>
               </div>
               <p class="door-note">
-                Then open <code>http://&lt;server-ip&gt;:7090</code>, create your admin account, and walk
+                Then open <code>http://&lt;server-ip&gt;:7090</code>, choose Admin, create your admin account, and walk
                 the three steps: <strong>Content</strong> — add your music. <strong>Access</strong> — switch
                 on how to reach it. <strong>Zones</strong> — only if you want rooms. Steps one and two are
                 already a working audio server.
@@ -1190,6 +1187,16 @@ npm start"><span class="c-com"># Node.js 20+</span>
                     <td>always</td>
                   </tr>
                   <tr>
+                    <td>1704</td>
+                    <td>Snapcast clients</td>
+                    <td>always</td>
+                  </tr>
+                  <tr>
+                    <td>7080</td>
+                    <td>Line-in ingest over TCP</td>
+                    <td>always</td>
+                  </tr>
+                  <tr>
                     <td>7091</td>
                     <td>Loxone native app protocol</td>
                     <td>loxone on</td>
@@ -1206,8 +1213,7 @@ npm start"><span class="c-com"># Node.js 20+</span>
                   <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" /><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
                 </svg>
                 <span>
-                  Prefer bare metal? It runs directly on Node.js&nbsp;20+ — clone, <code>npm install</code>,
-                  <code>npm run build</code>, <code>npm start</code>.
+                  Prefer bare metal? It runs directly on Node.js&nbsp;24+ with ffmpeg from your distribution — clone, <code>npm install</code>, <code>npm run build</code>, <code>npm start</code>.
                 </span>
               </div>
             </div>
@@ -1717,45 +1723,48 @@ npm start"><span class="c-com"># Node.js 20+</span>
           name: 'squeezelite',
           device: 'Squeezebox',
           hz: Infinity,
-          bits: 32,
-          ok: 'slimproto states the stream format per track, and squeezelite plays FLAC natively — so sonn states the source, and the file’s own samples arrive at the player.',
+          bits: 24,
+          ok: 'slimproto states the stream format per track, and squeezelite plays FLAC natively — so sonn states the source, up to the highest rate the player reports, and the file’s own samples arrive at the player.',
         },
         snapcast: {
           name: 'snapcast',
           device: 'Raspberry Pi',
-          hz: Infinity,
-          bits: 32,
-          ok: 'Snapcast takes whatever stream format the server gives it — so sonn gives it the source, and every client in the group clocks the same samples.',
+          hz: 48000,
+          bits: 16,
+          fixed: true,
+          ok: 'Snapcast streams run at one fixed format, 16-bit / 48 kHz, and every client in the group clocks the same samples — this source already is that, so it travels as-is.',
+          ceil: 'Resampled — the Snapcast stream runs at a fixed 16-bit / 48 kHz, so every other source is converted to it once, well: SoX at 28-bit precision. Every client in the group then clocks the same samples.',
         },
         dlna: {
           name: 'dlna / upnp',
           device: 'Renderer',
           hz: 48000,
-          bits: 24,
+          bits: 16,
           ok: 'The renderer advertises what it accepts, and this source sits well within it — so it travels as-is.',
-          ceil: 'Resampled — this renderer advertises a 48 kHz ceiling, so hi-res comes down to it once, well: SoX at 28-bit precision. Renderers differ: one that accepts hi-res FLAC gets the source as-is.',
+          ceil: 'Resampled — sonn streams to a renderer at 44.1 or 48 kHz, 16-bit, so hi-res comes down to 16-bit / 48 once, well: SoX at 28-bit precision.',
         },
         cast: {
           name: 'chromecast',
           device: 'Nest speaker',
-          hz: 96000,
-          bits: 24,
-          ok: 'Cast devices decode FLAC themselves, up to 24-bit / 96 kHz — this source sits within that, so it travels as-is.',
-          ceil: 'Resampled — Cast devices decode FLAC up to 24-bit / 96 kHz, so 192 comes down to 96 once, well: SoX at 28-bit precision.',
+          hz: 48000,
+          bits: 16,
+          ok: 'sonn sends Cast devices FLAC at 44.1 or 48 kHz, 16-bit — this source sits within that, so it travels as-is.',
+          ceil: 'Resampled — sonn sends Cast devices FLAC at 44.1 or 48 kHz, 16-bit, so hi-res comes down to 16-bit / 48 once, well: SoX at 28-bit precision.',
         },
         sonos: {
           name: 'sonos',
           device: 'Sonos speaker',
           hz: 48000,
-          bits: 24,
-          ok: 'Sonos accepts FLAC up to 24-bit / 48 kHz — this source sits within that, so it travels as-is.',
-          ceil: 'Resampled — Sonos tops out at 48 kHz, so hi-res comes down to 24-bit / 48 once, well: SoX at 28-bit precision.',
+          bits: 16,
+          ok: 'sonn sends Sonos FLAC at 44.1 or 48 kHz, 16-bit — this source sits within that, so it travels as-is.',
+          ceil: 'Resampled — Sonos tops out at 48 kHz, and sonn sends it 16-bit, so hi-res comes down to 16-bit / 48 once, well: SoX at 28-bit precision.',
         },
         airplay: {
           name: 'airplay',
           device: 'HomePod / AVR',
           hz: 44100,
           bits: 16,
+          fixed: true,
           ok: 'AirPlay is fixed at 16-bit / 44.1 kHz — exactly what this source is. Carried as lossless ALAC, the samples arrive unchanged.',
           ceil: 'Resampled — the AirPlay protocol itself is fixed at 16-bit / 44.1 kHz, whatever the speaker behind it could do. Hi-res comes down to it once, well: SoX at 28-bit precision.',
         },
@@ -1771,10 +1780,14 @@ npm start"><span class="c-com"># Node.js 20+</span>
         const src = SOURCES[state.src];
         const out = OUTPUTS[state.out];
         const sendspin = state.out === 'sendspin';
-        // Only a lossless source above the output's ceiling meets the resampler;
-        // everything else travels as-is.
-        const resamples = src.lossless && (src.hz > out.hz || src.bits > out.bits);
-        const fmt = `${Math.min(src.bits, out.bits)}-bit / ${Math.min(src.hz, out.hz) / 1000} kHz`;
+        // A fixed-format output converts every source that is not already its format; anywhere
+        // else only a lossless source above the output's ceiling meets the resampler.
+        const resamples = out.fixed
+          ? src.hz !== out.hz || src.bits !== out.bits
+          : src.lossless && (src.hz > out.hz || src.bits > out.bits);
+        const fmt = out.fixed
+          ? `${out.bits}-bit / ${out.hz / 1000} kHz`
+          : `${Math.min(src.bits, out.bits)}-bit / ${Math.min(src.hz, out.hz) / 1000} kHz`;
 
         $('n-src').textContent = src.name;
         $('n-src-f').textContent = src.fmt;

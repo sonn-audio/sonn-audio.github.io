@@ -170,8 +170,8 @@
       "Zentrale Steuerung über Web-Player, Admin-UI oder eine Loxone-App"
     ],
     [
-      "Group any rooms to play in perfect sync",
-      "Beliebige Räume perfekt synchron gruppieren"
+      "Group rooms to play in perfect sync",
+      "Räume perfekt synchron gruppieren"
     ],
     [
       "Per-zone equalizer, volume limits, favorites and recents",
@@ -290,8 +290,8 @@
       ">Streamingdienste<"
     ],
     [
-      "Spotify, Apple Music, Tidal, Deezer, YouTube Music, YouTube, SoundCloud — and Music Assistant as a source, exposing its own providers.",
-      "Spotify, Apple Music, Tidal, Deezer, YouTube Music, YouTube, SoundCloud — und Music Assistant als Quelle, mit seinen eigenen Anbietern."
+      "Spotify, Apple Music, Tidal, Deezer, YouTube Music, YouTube, SoundCloud, Amazon Music (experimental) — and Music Assistant as a source, exposing its own providers.",
+      "Spotify, Apple Music, Tidal, Deezer, YouTube Music, YouTube, SoundCloud, Amazon Music (experimentell) — und Music Assistant als Quelle, mit seinen eigenen Anbietern."
     ],
     [
       "Several accounts of one service can coexist",
@@ -438,8 +438,8 @@
       ">Gruppieren<"
     ],
     [
-      "Any rooms play in sync, regrouped on the fly. The kitchen joins the terrace for dinner and leaves again after — from the app, the wall panel, or a Loxone scene.",
-      "Beliebige Räume spielen synchron, jederzeit umgruppierbar. Die Küche kommt zum Abendessen zur Terrasse dazu und verlässt sie danach wieder — aus der App, vom Wandpanel oder per Loxone-Szene."
+      "Rooms on the same kind of output play in sync, regrouped on the fly — and across different outputs too, when you allow mixed groups. The kitchen joins the terrace for dinner and leaves again after — from the app, the wall panel, or a Loxone scene.",
+      "Räume am selben Ausgabetyp spielen synchron, jederzeit umgruppierbar — und über verschiedene Ausgaben hinweg, wenn du gemischte Gruppen erlaubst. Die Küche kommt zum Abendessen zur Terrasse dazu und verlässt sie danach wieder — aus der App, vom Wandpanel oder per Loxone-Szene."
     ],
     [
       ">Power management<",
@@ -478,8 +478,8 @@
       "Speichern und Miniserver neu starten. Das Symbol wird grün, und deine Zonen kommen an."
     ],
     [
-      "Non-Spotify services are presented to the Miniserver as virtual Spotify accounts — the only vocabulary Loxone clients have for them. Everywhere else they keep their own name. Disconnecting takes effect without a restart, and your own zones return.",
-      "Nicht-Spotify-Dienste werden dem Miniserver als virtuelle Spotify-Konten präsentiert — das einzige Vokabular, das Loxone-Clients dafür haben. Überall sonst behalten sie ihren eigenen Namen. Trennen wirkt ohne Neustart, und deine eigenen Zonen kehren zurück."
+      "Non-Spotify services are presented to the Miniserver as virtual Spotify accounts — the only vocabulary Loxone clients have for them. Everywhere else they keep their own name. Connecting and disconnecting take effect without a restart.",
+      "Nicht-Spotify-Dienste werden dem Miniserver als virtuelle Spotify-Konten präsentiert — das einzige Vokabular, das Loxone-Clients dafür haben. Überall sonst behalten sie ihren eigenen Namen. Verbinden und Trennen wirken ohne Neustart."
     ],
     [
       "home assistant &amp; your own tools",
@@ -554,8 +554,8 @@
       "# Etwas in der Küche durchsagen; die Musik duckt sich und kehrt zurück"
     ],
     [
-      "'{\"text\":\"Dinner!\"}'",
-      "'{\"text\":\"Essen!\"}'"
+      "'{\"kind\":\"tts\",\"text\":\"Dinner!\"}'",
+      "'{\"kind\":\"tts\",\"text\":\"Essen!\"}'"
     ],
     [
       "# Follow every change — one subscription, no polling, ever",
@@ -610,8 +610,8 @@
       "Ein Container auf der Always-on-Maschine, die du schon hast — ein Raspberry&nbsp;Pi, ein NAS, ein Mini-PC. Host-Networking, damit er deine Lautsprecher findet, und ein Ordner, der alles enthält: Sichere den Ordner, und du hast die Installation gesichert."
     ],
     [
-      "Then open <code>http://&lt;server-ip&gt;:7090</code>, create your admin account, and walk the three steps: <strong>Content</strong> — add your music. <strong>Access</strong> — switch on how to reach it. <strong>Zones</strong> — only if you want rooms. Steps one and two are already a working audio server.",
-      "Öffne dann <code>http://&lt;server-ip&gt;:7090</code>, lege dein Admin-Konto an und geh die drei Schritte: <strong>Inhalte</strong> — füge deine Musik hinzu. <strong>Zugriff</strong> — schalte ein, wie du sie erreichst. <strong>Zonen</strong> — nur wenn du Räume willst. Schritt eins und zwei sind bereits ein funktionierender Audioserver."
+      "Then open <code>http://&lt;server-ip&gt;:7090</code>, choose Admin, create your admin account, and walk the three steps: <strong>Content</strong> — add your music. <strong>Access</strong> — switch on how to reach it. <strong>Zones</strong> — only if you want rooms. Steps one and two are already a working audio server.",
+      "Öffne dann <code>http://&lt;server-ip&gt;:7090</code>, wähle Admin, lege dein Admin-Konto an und geh die drei Schritte: <strong>Inhalte</strong> — füge deine Musik hinzu. <strong>Zugriff</strong> — schalte ein, wie du sie erreichst. <strong>Zonen</strong> — nur wenn du Räume willst. Schritt eins und zwei sind bereits ein funktionierender Audioserver."
     ],
     [
       ">carries<",
@@ -642,8 +642,8 @@
       "Loxone-Miniserver-Protokoll"
     ],
     [
-      "Prefer bare metal? It runs directly on Node.js&nbsp;20+ — clone, <code>npm install</code>, <code>npm run build</code>, <code>npm start</code>.",
-      "Lieber ohne Docker? Läuft direkt auf Node.js&nbsp;20+ — klonen, <code>npm install</code>, <code>npm run build</code>, <code>npm start</code>."
+      "Prefer bare metal? It runs directly on Node.js&nbsp;24+ with ffmpeg from your distribution — clone, <code>npm install</code>, <code>npm run build</code>, <code>npm start</code>.",
+      "Lieber ohne Docker? Läuft direkt auf Node.js&nbsp;24+ mit ffmpeg aus deiner Distribution — klonen, <code>npm install</code>, <code>npm run build</code>, <code>npm start</code>."
     ],
     [
       "open source · self-hosted · yours",
@@ -750,8 +750,8 @@
       ">Radio<"
     ],
     [
-      "The TuneIn directory, Radio Paradise and your own custom streams — with artwork, through any zone and any app in the house.",
-      "Das TuneIn-Verzeichnis, Radio Paradise und deine eigenen Streams — mit Artwork, durch jede Zone und jede App im Haus."
+      "The TuneIn directory, Radio Paradise, SomaFM and your own custom streams — with artwork, through any zone and any app in the house.",
+      "Das TuneIn-Verzeichnis, Radio Paradise, SomaFM und deine eigenen Streams — mit Artwork, durch jede Zone und jede App im Haus."
     ],
     [
       "TuneIn presets, and search across the full directory",
@@ -766,8 +766,8 @@
       ">Line-in<"
     ],
     [
-      "The turntable or CD player, through any zone — carried in by the Sendspin source role\n                on a <a href=\"/docs/sonn-client/\">Sonn Client</a> next to the equipment, or pushed to\n                a line-in's own WebSocket or TCP address.",
-      "Der Plattenspieler oder CD-Player, durch jede Zone — hereingetragen von der Sendspin-Source-Rolle auf einem <a href=\"/docs/sonn-client/\">Sonn Client</a> neben dem Gerät, oder an die eigene WebSocket- oder TCP-Adresse eines Line-ins geschickt."
+      "The turntable or CD player, through any zone — carried in by the Sendspin source role\n                on a <a href=\"/docs/sonn-client/\">Sonn Client</a> next to the equipment, cast to the\n                line-in as a DLNA renderer, or pushed to it over WebSocket or TCP.",
+      "Der Plattenspieler oder CD-Player, durch jede Zone — hereingetragen von der Sendspin-Source-Rolle auf einem <a href=\"/docs/sonn-client/\">Sonn Client</a> neben dem Gerät, an den Line-in als DLNA-Renderer gecastet oder per WebSocket oder TCP an ihn geschickt."
     ],
     [
       "Optional Shazam track recognition",
@@ -794,8 +794,8 @@
       "Ein Sendspin-Client meldet, welche Sampleraten und Bittiefen er akzeptiert — in bevorzugter Reihenfolge — und der Server wählt das Streamformat pro Titel. sonn nutzt diese Freiheit, um der <em>Quelle</em> zu folgen: Ein 24-bit/192&nbsp;kHz-FLAC reist als 24-bit/192&nbsp;kHz, ein CD-Rip als 16-bit/44,1&nbsp;kHz — ohne Resampler im Pfad. Der Endpoint erhält die Samples der Datei selbst, unangetastet. Alles danach — der DAC, der Verstärker — gehört dir, und genau so soll bit-perfect funktionieren."
     ],
     [
-      "The rest of the house shares the ambition: sonn follows the source on every output whose protocol can switch formats, and converts only where a fixed format is forced — AirPlay's 44.1&nbsp;kHz, a speaker that tops out at 48 — once, well: SoX at 28-bit precision. What makes Sendspin the preferred output is everything around that: the format is negotiated per track and guaranteed, and it carries more than playback — the visualizer role streams live analysis for VU meters and light scenes, and the source role brings line-in devices in, a part of the spec that started life here, in sonn.",
-      "Der Rest des Hauses teilt den Anspruch: sonn folgt der Quelle auf jedem Ausgang, dessen Protokoll das Format wechseln kann, und wandelt nur um, wo ein festes Format erzwungen wird — AirPlays 44,1&nbsp;kHz, ein Lautsprecher, der bei 48 endet — einmal, gut: SoX mit 28-bit-Präzision. Was Sendspin zum bevorzugten Ausgang macht, ist alles drumherum: Das Format wird pro Titel ausgehandelt und ist garantiert, und es trägt mehr als Wiedergabe — die Visualizer-Rolle streamt Live-Analyse für VU-Meter und Lichtszenen, und die Source-Rolle bringt Line-in-Geräte herein, ein Teil der Spec, der hier in sonn entstanden ist."
+      "The rest of the house shares the ambition as far as each output lets it: Squeezelite gets hi-res up to what the player reports, Sonos, Cast and DLNA get 44.1 or 48&nbsp;kHz at 16-bit, AirPlay and Snapcast run at one fixed format — and where a conversion is forced, it happens once, well: SoX at 28-bit precision. What makes Sendspin the preferred output is everything around that: the format is negotiated per track and guaranteed, and it carries more than playback — the visualizer role streams live analysis for VU meters and light scenes, and the source role brings line-in devices in, a part of the spec that started life here, in sonn.",
+      "Der Rest des Hauses teilt den Anspruch, so weit jeder Ausgang es zulässt: Squeezelite bekommt Hi-Res bis zu dem, was der Player meldet, Sonos, Cast und DLNA bekommen 44,1 oder 48&nbsp;kHz mit 16-bit, AirPlay und Snapcast laufen in einem festen Format — und wo eine Umwandlung erzwungen wird, geschieht sie einmal, gut: SoX mit 28-bit-Präzision. Was Sendspin zum bevorzugten Ausgang macht, ist alles drumherum: Das Format wird pro Titel ausgehandelt und ist garantiert, und es trägt mehr als Wiedergabe — die Visualizer-Rolle streamt Live-Analyse für VU-Meter und Lichtszenen, und die Source-Rolle bringt Line-in-Geräte herein, ein Teil der Spec, der hier in sonn entstanden ist."
     ],
     [
       "beoremote one",
@@ -814,8 +814,8 @@
       "Bidirektionale Steuerung mit der Beoremote One."
     ],
     [
-      "Radio stations and room favourites appear directly as playable items on the remote's screen — the server builds the list, the remote plays from it. Every coloured and dot button starts something in the room, and play, pause and skip route to whatever is playing, including a line-in device that can be driven.",
-      "Radiosender und Raum-Favoriten erscheinen direkt als abspielbare Einträge auf dem Display der Fernbedienung — der Server baut die Liste, die Remote spielt daraus. Jede Farb- und Punkttaste startet etwas im Raum, und Play, Pause und Skip erreichen, was gerade spielt, auch ein steuerbares Line-in-Gerät."
+      "Room favourites and line-ins appear directly as playable items on the remote's screen, with your radio stations or a service folder one level down — the server builds the list, the remote plays from it. Every coloured and dot button starts something in the room, and play, pause and skip route to whatever is playing, including a line-in device that can be driven.",
+      "Raum-Favoriten und Line-ins erscheinen direkt als abspielbare Einträge auf dem Display der Fernbedienung, deine Radiosender oder ein Ordner eines Dienstes eine Ebene tiefer — der Server baut die Liste, die Remote spielt daraus. Jede Farb- und Punkttaste startet etwas im Raum, und Play, Pause und Skip erreichen, was gerade spielt, auch ein steuerbares Line-in-Gerät."
     ],
     [
       "aria-label=\"Install options\"",
@@ -946,36 +946,36 @@
       "HTTP-API, Live-Events und MQTT"
     ],
     [
-      "'slimproto states the stream format per track, and squeezelite plays FLAC natively — so sonn states the source, and the file’s own samples arrive at the player.'",
-      "'slimproto benennt das Streamformat pro Titel, und squeezelite spielt FLAC nativ — also benennt sonn die Quelle, und die Samples der Datei selbst kommen am Player an.'"
+      "'slimproto states the stream format per track, and squeezelite plays FLAC natively — so sonn states the source, up to the highest rate the player reports, and the file’s own samples arrive at the player.'",
+      "'slimproto benennt das Streamformat pro Titel, und squeezelite spielt FLAC nativ — also benennt sonn die Quelle, bis zur höchsten Rate, die der Player meldet, und die Samples der Datei selbst kommen am Player an.'"
     ],
     [
-      "'Snapcast takes whatever stream format the server gives it — so sonn gives it the source, and every client in the group clocks the same samples.'",
-      "'Snapcast nimmt das Streamformat, das der Server ihm gibt — also gibt sonn ihm die Quelle, und jeder Client der Gruppe taktet dieselben Samples.'"
+      "'Snapcast streams run at one fixed format, 16-bit / 48 kHz, and every client in the group clocks the same samples — this source already is that, so it travels as-is.',\n          ceil: 'Resampled — the Snapcast stream runs at a fixed 16-bit / 48 kHz, so every other source is converted to it once, well: SoX at 28-bit precision. Every client in the group then clocks the same samples.'",
+      "'Snapcast-Streams laufen in einem festen Format, 16-bit / 48 kHz, und jeder Client der Gruppe taktet dieselben Samples — diese Quelle ist das bereits, also reist sie unverändert.',\n          ceil: 'Resampelt — der Snapcast-Stream läuft fest mit 16-bit / 48 kHz, also wird jede andere Quelle einmal darauf umgewandelt, gut: SoX mit 28-bit-Präzision. Jeder Client der Gruppe taktet dann dieselben Samples.'"
     ],
     [
       "'The renderer advertises what it accepts, and this source sits well within it — so it travels as-is.'",
       "'Der Renderer meldet, was er akzeptiert, und diese Quelle liegt gut darin — also reist sie unverändert.'"
     ],
     [
-      "'Resampled — this renderer advertises a 48 kHz ceiling, so hi-res comes down to it once, well: SoX at 28-bit precision. Renderers differ: one that accepts hi-res FLAC gets the source as-is.'",
-      "'Resampelt — dieser Renderer meldet eine 48-kHz-Obergrenze, also kommt Hi-Res einmal darauf herunter, gut: SoX mit 28-bit-Präzision. Renderer unterscheiden sich: Einer, der Hi-Res-FLAC akzeptiert, bekommt die Quelle unverändert.'"
+      "'Resampled — sonn streams to a renderer at 44.1 or 48 kHz, 16-bit, so hi-res comes down to 16-bit / 48 once, well: SoX at 28-bit precision.'",
+      "'Resampelt — sonn streamt an einen Renderer mit 44,1 oder 48 kHz, 16-bit, also kommt Hi-Res einmal auf 16-bit / 48 herunter, gut: SoX mit 28-bit-Präzision.'"
     ],
     [
-      "'Cast devices decode FLAC themselves, up to 24-bit / 96 kHz — this source sits within that, so it travels as-is.'",
-      "'Cast-Geräte dekodieren FLAC selbst, bis 24-bit / 96 kHz — diese Quelle liegt darin, also reist sie unverändert.'"
+      "'sonn sends Cast devices FLAC at 44.1 or 48 kHz, 16-bit — this source sits within that, so it travels as-is.'",
+      "'sonn schickt Cast-Geräten FLAC mit 44,1 oder 48 kHz, 16-bit — diese Quelle liegt darin, also reist sie unverändert.'"
     ],
     [
-      "'Resampled — Cast devices decode FLAC up to 24-bit / 96 kHz, so 192 comes down to 96 once, well: SoX at 28-bit precision.'",
-      "'Resampelt — Cast-Geräte dekodieren FLAC bis 24-bit / 96 kHz, also kommt 192 einmal auf 96 herunter, gut: SoX mit 28-bit-Präzision.'"
+      "'Resampled — sonn sends Cast devices FLAC at 44.1 or 48 kHz, 16-bit, so hi-res comes down to 16-bit / 48 once, well: SoX at 28-bit precision.'",
+      "'Resampelt — sonn schickt Cast-Geräten FLAC mit 44,1 oder 48 kHz, 16-bit, also kommt Hi-Res einmal auf 16-bit / 48 herunter, gut: SoX mit 28-bit-Präzision.'"
     ],
     [
-      "'Sonos accepts FLAC up to 24-bit / 48 kHz — this source sits within that, so it travels as-is.'",
-      "'Sonos akzeptiert FLAC bis 24-bit / 48 kHz — diese Quelle liegt darin, also reist sie unverändert.'"
+      "'sonn sends Sonos FLAC at 44.1 or 48 kHz, 16-bit — this source sits within that, so it travels as-is.'",
+      "'sonn schickt Sonos FLAC mit 44,1 oder 48 kHz, 16-bit — diese Quelle liegt darin, also reist sie unverändert.'"
     ],
     [
-      "'Resampled — Sonos tops out at 48 kHz, so hi-res comes down to 24-bit / 48 once, well: SoX at 28-bit precision.'",
-      "'Resampelt — Sonos endet bei 48 kHz, also kommt Hi-Res einmal auf 24-bit / 48 herunter, gut: SoX mit 28-bit-Präzision.'"
+      "'Resampled — Sonos tops out at 48 kHz, and sonn sends it 16-bit, so hi-res comes down to 16-bit / 48 once, well: SoX at 28-bit precision.'",
+      "'Resampelt — Sonos endet bei 48 kHz, und sonn schickt 16-bit, also kommt Hi-Res einmal auf 16-bit / 48 herunter, gut: SoX mit 28-bit-Präzision.'"
     ],
     [
       "'AirPlay is fixed at 16-bit / 44.1 kHz — exactly what this source is. Carried as lossless ALAC, the samples arrive unchanged.'",
@@ -1010,12 +1010,12 @@
       "Text-to-Speech und Alarmklänge durch jede Zone — die Musik duckt sich, die Meldung spielt, die Musik kehrt zurück. Gebaut für Home Automation, und voll Teil der API."
     ],
     [
-      "One call from your automation: <code>POST /zones/3/announce</code>",
-      "Ein Aufruf aus deiner Automation: <code>POST /zones/3/announce</code>"
+      "One call from your automation: <code>POST /zones/3/alert</code>",
+      "Ein Aufruf aus deiner Automation: <code>POST /zones/3/alert</code>"
     ],
     [
-      "Doorbell, alarm, dinner call — TTS built in, LoxBerry TTS over MQTT if you prefer",
-      "Türklingel, Alarm, Essensruf — TTS eingebaut, LoxBerry-TTS über MQTT, wenn du magst"
+      "Doorbell, alarm, dinner call — TTS built in, LoxBerry TTS over MQTT or any OpenAI-compatible speech server if you prefer, and your own uploaded sounds",
+      "Türklingel, Alarm, Essensruf — TTS eingebaut, LoxBerry-TTS über MQTT oder ein beliebiger OpenAI-kompatibler Sprachserver, wenn du magst, und eigene hochgeladene Sounds"
     ],
     [
       "Loxone-native when paired: bell, alarm, fire and TTS behave like the original",
@@ -1060,6 +1060,14 @@
     [
       "the stage — the sleeve is the left page, the record's own colour the right",
       "die bühne — das cover ist die linke seite, die farbe der platte die rechte"
+    ],
+    [
+      "Snapcast clients",
+      "Snapcast-Clients"
+    ],
+    [
+      "Line-in ingest over TCP",
+      "Line-in-Ingest über TCP"
     ]
   ]
 }
